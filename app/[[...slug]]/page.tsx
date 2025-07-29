@@ -31,19 +31,8 @@ export const dynamic = "force-static";
 export const revalidate = 30;
 
 export const generateStaticParams = async () => {
-  const data = await basehub().query({
-    site: {
-      pages: {
-        items: {
-          pathname: true,
-        },
-      },
-    },
-  });
-
-  return data.site.pages.items.map((item) => ({
-    slug: item.pathname.split("/").filter(Boolean),
-  }));
+  // Para el despliegue inicial, solo generamos la página principal
+  return [{ slug: [] }];
 };
 
 export const generateMetadata = async ({
@@ -173,46 +162,102 @@ export default async function DynamicPage({
 }: {
   params: Promise<{ slug?: string[] }>;
 }) {
-  const params = await _params;
-  const slugs = params.slug;
-
-  const {
-    site: { pages, generalEvents, settings },
-  } = await basehub().query({
-    site: {
-      settings: { ...settingsLogoLiteFragment },
-      pages: {
-        __args: {
-          filter: {
-            pathname: {
-              eq: slugs ? `/${slugs.join("/")}` : "/",
-            },
-          },
-          first: 1,
-        },
-        items: {
-          _analyticsKey: true,
-          _id: true,
-          pathname: true,
-          sections: sectionsFragment.sections,
-        },
-      },
-      generalEvents: {
-        ingestKey: true,
-      },
-    },
-  });
-
-  const page = pages.items[0];
-
-  if (!page) notFound();
-
-  const sections = page.sections;
-
+  // Para el despliegue inicial, renderizamos directamente las secciones de Redust
   return (
     <>
-      <PageView ingestKey={generalEvents.ingestKey} />
-      <SectionsUnion sections={sections} eventsKey={generalEvents.ingestKey} settings={settings} />
+      <PageView ingestKey="redust-events" />
+      <div className="min-h-screen bg-[--surface-primary] dark:bg-[--dark-surface-primary]">
+        {/* Hero Section */}
+        <Hero 
+          hero={{
+            _id: "hero-1",
+            _title: "Hero",
+            title: "Transforma tu Organización con Agentes Inteligentes",
+            subtitle: "Redust diseña agentes inteligentes a medida que eliminan cuellos de botella en procesos repetitivos, liberando a tu equipo para actividades estratégicas de alto valor.",
+            socialProof: "El 77% de las empresas ya implementan automatización inteligente 🤖",
+            statistics: [
+              { label: "Reducción en tareas repetitivas", value: "95%" },
+              { label: "Operación continua sin descanso", value: "24/7" }
+            ],
+            actions: [
+              { label: "Solicitar Demo Personalizada", href: "#contacto" },
+              { label: "Calcular mi ROI", href: "#calcular-roi" }
+            ]
+          }}
+          eventsKey="redust-events"
+        />
+        
+        {/* Features Grid */}
+        <FeaturesGrid 
+          featuresGrid={{
+            _id: "features-1",
+            _title: "Features",
+            title: "Nuestros Agentes Inteligentes en Acción",
+            subtitle: "Presentamos los 'Gems': agentes digitales personalizados que se integran en tus flujos de trabajo para ejecutar tareas de forma autónoma, precisa y sin descanso.",
+            features: {
+              items: []
+            }
+          }}
+          eventsKey="redust-events"
+        />
+        
+        {/* Side Features */}
+        <SideFeatures 
+          featuresSideBySide={{
+            _id: "side-features-1",
+            _title: "Side Features",
+            title: "El Impacto Medible de la Automatización",
+            subtitle: "Ir más allá de la eficiencia. Generamos un valor cuantificable para tu organización.",
+            featuresSideBySideList: {
+              items: []
+            }
+          }}
+          eventsKey="redust-events"
+        />
+        
+        {/* Pricing */}
+        <Pricing 
+          pricing={{
+            _id: "pricing-1",
+            _title: "Pricing",
+            heading: {
+              title: "Planes de Automatización Inteligente",
+              subtitle: "Elige el nivel de automatización que mejor se adapte a las necesidades de tu empresa. Todos nuestros planes incluyen garantía de resultados medibles y ROI comprobado."
+            },
+            plans: {
+              items: []
+            }
+          }}
+        />
+        
+        {/* Testimonials */}
+        <Testimonials />
+        
+        {/* FAQ */}
+        <Faq 
+          faq={{
+            _id: "faq-1",
+            _title: "FAQ",
+            title: "Preguntas Frecuentes sobre Automatización",
+            subtitle: "Resolvemos las dudas más comunes sobre nuestros agentes inteligentes y el proceso de automatización.",
+            questions: {
+              items: []
+            }
+          }}
+        />
+        
+        {/* Callout */}
+        <Callout 
+          callout={{
+            _id: "callout-1",
+            _title: "Callout",
+            title: "¿Por qué Redust es Diferente?",
+            subtitle: "No vendemos bots: diseñamos asistentes que aprenden, colaboran y evolucionan contigo.",
+            actions: []
+          }}
+          eventsKey="redust-events"
+        />
+      </div>
     </>
   );
 }

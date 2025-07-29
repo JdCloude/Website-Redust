@@ -1,5 +1,5 @@
 import { Heading } from "@/common/heading"
-import { SectionWrapper } from "@/common/section-wrapper"
+import { Section } from "@/common/section-wrapper"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent } from "@/components/ui/card"
 import { Star, TrendingUp, Clock, DollarSign } from "lucide-react"
@@ -51,7 +51,7 @@ export const Testimonials = () => {
   ]
 
   return (
-    <SectionWrapper className="py-24 bg-[--surface-secondary] dark:bg-[--dark-surface-secondary]">
+    <Section className="py-24 bg-[--surface-secondary] dark:bg-[--dark-surface-secondary]">
       <div className="container mx-auto px-6">
         <div className="mx-auto max-w-3xl text-center mb-16">
           <Heading
