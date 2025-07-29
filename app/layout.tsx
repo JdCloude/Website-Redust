@@ -79,22 +79,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           theme: themeFragment,
           logo: {
             dark: {
-              url: "/redust-logo-dark.png",
+              url: "/redust-logo-dark.svg",
               alt: "Redust",
               width: 32,
               height: 32,
-              aspectRatio: 1,
-              blurDataURL:
-                "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNiA4QzYgNi44OTU0MyA2Ljg5NTQzIDYgOCA2SDE2QzE5LjMxMzcgNiAyMiA4LjY4NjI5IDIyIDEyQzIyIDE0LjIwOTEgMjAuNzY2NSAxNi4xMDQ2IDE4LjkyOTcgMTcuMDYxNUwyMi43MDcxIDIwLjgzODlDMjMuMDk3NiAyMS4yMjk0IDIzLjA5NzYgMjEuODYyNiAyMi43MDcxIDIyLjI1MzFDMjIuMzE2NiAyMi42NDM2IDIxLjY4MzQgMjIuNjQzNiAyMS4yOTI5IDIyLjI1MzFMMTcuNTE1NSAxOC40NzU3QzE3LjAxMDQgMTguNjU1NSAxNi40Njc3IDE4Ljc1IDE1LjkgMTguNzVIMTBWMjJDMTAgMjIuNTUyMyA5LjU1MjI4IDIzIDkgMjNDOC40NDc3MiAyMyA4IDIyLjU1MjMgOCAyMlYyMEg3QzYuNDQ3NzIgMjAgNiAxOS41NTIzIDYgMTlWOFpNMTAgMTBWMTQuNzVIMTZDMTcuNzk0OSAxNC43NSAxOS4yNSAxMy4yOTQ5IDE5LjI1IDExLjVDMTkuMjUgOS43MDUwNyAxNy43OTQ5IDguMjUgMTYgOC4yNUgxMFYxMFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=",
+              aspectRatio: "1/1",
             },
             light: {
-              url: "/redust-logo-light.png",
+              url: "/redust-logo.svg",
               alt: "Redust",
               width: 32,
               height: 32,
-              aspectRatio: 1,
-              blurDataURL:
-                "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNiA4QzYgNi44OTU0MyA2Ljg5NTQzIDYgOCA2SDE2QzE5LjMxMzcgNiAyMiA4LjY4NjI5IDIyIDEyQzIyIDE0LjIwOTEgMjAuNzY2NSAxNi4xMDQ2IDE4LjkyOTcgMTcuMDYxNUwyMi43MDcxIDIwLjgzODlDMjMuMDk3NiAyMS4yMjk0IDIzLjA5NzYgMjEuODYyNiAyMi43MDcxIDIyLjI1MzFDMjIuMzE2NiAyMi42NDM2IDIxLjY4MzQgMjIuNjQzNiAyMS4yOTI5IDIyLjI1MzFMMTcuNTE1NSAxOC40NzU3QzE3LjAxMDQgMTguNjU1NSAxNi40Njc3IDE4Ljc1IDE1LjkgMTguNzVIMTBWMjJDMTAgMjIuNTUyMyA5LjU1MjI4IDIzIDkgMjNDOC40NDc3MiAyMyA4IDIyLjU1MjMgOCAyMlYyMEg3QzYuNDQ3NzIgMjAgNiAxOS41NTIzIDYgMTlWOFpNMTAgMTBWMTQuNzVIMTZDMTcuNzk0OSAxNC43NSAxOS4yNSAxMy4yOTQ5IDE5LjI1IDExLjVDMTkuMjUgOS43MDUwNyAxNy43OTQ5IDguMjUgMTYgOC4yNUgxMFYxMFoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgo8L3N2Zz4K",
+              aspectRatio: "1/1",
             },
           },
           showUseTemplate: true,
