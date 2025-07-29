@@ -141,6 +141,6 @@ export const Testimonials = () => {
           ))}
         </div>
       </div>
-    </SectionWrapper>
+    </Section>
   )
 }
