@@ -13,7 +13,7 @@ import { FeaturesList, featureCardsComponent } from "../_sections/features/featu
 import { Hero, heroFragment } from "../_sections/hero";
 import { Pricing, pricingFragment } from "../_sections/pricing";
 import { SideFeatures, featuresSideBySideFragment } from "../_sections/features/side-features";
-import { Testimonials, testimonialsSliderFragment } from "../_sections/testimonials";
+import { Testimonials } from "../_sections/testimonials";
 import { TestimonialsGrid, testimonialsGridFragment } from "../_sections/testimonials-grid";
 import { PricingTable } from "../_sections/pricing-comparation";
 import { pricingTableFragment } from "../_sections/pricing-comparation/fragments";
@@ -151,7 +151,10 @@ const sectionsFragment = fragmentOn("PagesItem", {
     on_CompaniesComponent: companiesFragment,
     on_CalloutComponent: calloutFragment,
     on_CalloutV2Component: calloutv2Fragment,
-    on_TestimonialSliderComponent: testimonialsSliderFragment,
+    on_TestimonialSliderComponent: {
+      _id: true,
+      _title: true,
+    },
     on_TestimonialsGridComponent: testimonialsGridFragment,
     on_PricingComponent: pricingFragment,
     on_PricingTableComponent: pricingTableFragment,

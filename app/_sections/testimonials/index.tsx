@@ -1,11 +1,10 @@
 import { Heading } from "@/common/heading"
 import { SectionWrapper } from "@/common/section-wrapper"
-import type { TestimonialsFragment } from "@/lib/basehub/fragments"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent } from "@/components/ui/card"
 import { Star, TrendingUp, Clock, DollarSign } from "lucide-react"
 
-export const Testimonials = ({ testimonials }: { testimonials: TestimonialsFragment }) => {
+export const Testimonials = () => {
   const clientTestimonials = [
     {
       name: "María González",
