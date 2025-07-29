@@ -1,45 +1,156 @@
-![Open Graph, Homepage (2) (1)](https://github.com/basehub-ai/marketing-website-template/assets/40034115/e8566293-9c58-4467-a4c7-7a700eea10c8)
+# 🚀 Redust - Sitio Web Oficial
 
-[BaseHub Templates](https://basehub.com/templates) are production-ready website templates, powered by BaseHub.
+Sitio web oficial de **Redust**, startup de automatización con agentes inteligentes que transforma organizaciones a través de soluciones de automatización impulsadas por agentes inteligentes personalizados.
 
-# Marketing Website Template
+## 🎯 Sobre Redust
 
-[![Use template](https://basehub.com/template-button.svg)](https://basehub.com/basehub/marketing-website)
+Redust (anteriormente conocido como Neuratek) es una startup tecnológica revolucionaria que redefine la automatización empresarial mediante el desarrollo e implementación de agentes inteligentes personalizados. Estos agentes, también conocidos como "Gems", trascienden el concepto tradicional de bots para convertirse en asistentes digitales sofisticados que aprenden, evolucionan y colaboran proactivamente con los usuarios.
 
-Fully featured marketing website.
+### 🏆 Nuestra Misión
 
-- 🔸 Perfect for startups and indie hackers looking to showcase their SaaS
-- 🔸 Fully editable from BaseHub
-- 🔸 Comes with Search, Dark/Light Mode, Analytics, and more
-- 🔸 Requires just a BaseHub account and a deployment platform—no other service
+Transformar radicalmente la manera en que las organizaciones gestionan sus procesos, eliminando cuellos de botella en tareas repetitivas y liberando recursos humanos valiosos para que puedan enfocarse en actividades estratégicas de mayor valor.
 
-## Stack
+## 🛠️ Tecnologías Utilizadas
 
-- Next.js
-- BaseHub
-- Tailwind CSS
+- **Framework:** Next.js 14 con App Router
+- **Lenguaje:** TypeScript
+- **Styling:** Tailwind CSS
+- **CMS:** BaseHub
+- **Deployment:** Vercel
+- **Package Manager:** pnpm
 
-## One Click Deployment
+## 🚀 Características del Sitio
 
-[![Deploy with Vercel](https://vercel.com/button)]([](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbasehub-ai%2Fmarketing-website-template&integration-ids=oac_xwgyJe0UwFLtsKIvIScYh0rY&env=&demo-url=https%3A%2F%2Fnextjs-marketing-website.basehub.com%2F&demo-description=Introducing%20the%20%E2%80%9CCMS%20Marketing%20Website%20Template%E2%80%9D%20by%20BaseHub%E2%80%94a%20sleek%2C%20modern%2C%20and%20fully%20responsive%20solution%20for%20your%20marketing%20needs.%20This%20template%20is%20designed%20to%20empower%20businesses%20with%20an%20intuitive%2C%20easy-to-navigate%20interface%20that%20seamlessly%20integrates%20with%20any%20CMS%20platform.%0A%0AKey%20Features%3A%0A%0A%09%E2%80%A2%09Responsive%20Design%3A%20Ensures%20optimal%20viewing%20experience%20across%20all%20devices%2C%20from%20desktops%20to%20smartphones.%0A%09%E2%80%A2%09Customizable%20Layouts%3A%20Offers%20flexible%20and%20dynamic%20layout%20options%20to%20suit%20various%20content%20needs%20and%20styles.%0A%09%E2%80%A2%09SEO%20Friendly%3A%20Built%20with%20SEO%20best%20practices%20in%20mind%20to%20improve%20your%20search%20engine%20rankings%20and%20drive%20organic%20traffic.%0A%09%E2%80%A2%09Blog%20and%20Changelog%3A%20Blog%20and%20changelog%20integrated%20to%20have%20a%20nice%20experience.%0A%09%E2%80%A2%09Integrated%20Analytics%3A%20Easy%20integration%20with%20popular%20analytics%20tools%20to%20track%20and%20analyze%20website%20performance.%0A%09%E2%80%A2%09Social%20Media%20Integration%3A%20Connect%20and%20engage%20with%20your%20audience%20through%20seamless%20social%20media%20integration.%0A%09%E2%80%A2%09Text%20based%20Search%3A%20Out%20of%20the%20box%20integrated%20search%20with%20BaseHub%0A%0AWhether%20you%20are%20launching%20a%20new%20product%2C%20promoting%20a%20service%2C%20or%20building%20brand%20awareness%2C%20the%20%E2%80%9CCMS%20Marketing%20Website%20Template%22%20will%20fits%20perfectly.&demo-image=https%3A%2F%2Fbasehub.earth%2Ffa068a12%2FuK8Uaibmc32TOGypkLvBu%2Freadme-(2).png&external-id=mly6i259eym3jkyvq6txyciu%3AViwfZNGQgCUccNVudPIns))
+- ✨ **Diseño Moderno:** Tema oscuro premium con gradientes y efectos visuales
+- 📱 **Responsive:** Optimizado para todos los dispositivos
+- ⚡ **Performance:** Carga rápida y optimizada
+- 🎯 **SEO:** Meta tags optimizados para motores de búsqueda
+- 🔍 **Analytics:** Integración con BaseHub para tracking
+- 🌙 **Dark Mode:** Soporte completo para modo oscuro
 
-_You can deploy this anywhere. Vercel works nicely and with one click._
+## 📁 Estructura del Proyecto
 
-## Local Development
+```
+redust-website/
+├── app/                    # Páginas y rutas de Next.js
+│   ├── _sections/         # Componentes de secciones
+│   ├── blog/              # Blog
+│   ├── changelog/         # Changelog
+│   └── layout.tsx         # Layout principal
+├── components/            # Componentes reutilizables
+├── common/               # Componentes comunes
+├── lib/                  # Utilidades y configuraciones
+├── public/               # Archivos estáticos
+└── styles/               # Estilos globales
+```
 
-**Install dependencies**
-\`\`\`bash
-pnpm i
-\`\`\`
+## 🚀 Instalación y Desarrollo
 
-**Add your BASEHUB_TOKEN to `.env.local`**
-\`\`\`txt
-# .env.local
+### Prerrequisitos
 
-BASEHUB_TOKEN="<get-it-from-your-basehub-repo>"
-\`\`\`
+- Node.js 18+ 
+- pnpm (recomendado) o npm
 
-**Start the dev server**
-\`\`\`bash
-pnpm dev
-\`\`\`
+### Instalación
+
+1. **Clona el repositorio:**
+   ```bash
+   git clone https://github.com/tu-usuario/redust-website.git
+   cd redust-website
+   ```
+
+2. **Instala las dependencias:**
+   ```bash
+   pnpm install
+   # o
+   npm install
+   ```
+
+3. **Configura las variables de entorno:**
+   Crea un archivo `.env.local` con:
+   ```env
+   BASEHUB_TOKEN=tu_token_aqui
+   ```
+
+4. **Ejecuta el servidor de desarrollo:**
+   ```bash
+   pnpm dev
+   # o
+   npm run dev
+   ```
+
+5. **Abre [http://localhost:3000](http://localhost:3000) en tu navegador**
+
+## 📦 Scripts Disponibles
+
+- `pnpm dev` - Servidor de desarrollo
+- `pnpm build` - Construir para producción
+- `pnpm start` - Servidor de producción
+- `pnpm lint` - Ejecutar linter
+- `pnpm type-check` - Verificar tipos TypeScript
+
+## 🌐 Despliegue
+
+### Vercel (Recomendado)
+
+1. Conecta tu repositorio de GitHub a Vercel
+2. Configura las variables de entorno en Vercel
+3. ¡Listo! El sitio se desplegará automáticamente
+
+### Variables de Entorno Requeridas
+
+- `BASEHUB_TOKEN` - Token de acceso a BaseHub
+
+## 📊 Secciones del Sitio
+
+### 🏠 **Hero Section**
+- Presentación de Redust y agentes inteligentes
+- Métricas clave (95% reducción, 3x ROI, 24/7 operación)
+- CTAs principales
+
+### 🤖 **Agentes Inteligentes**
+- Presentación de los "Gems"
+- 6 características principales con checklists
+- Ejemplos de capacidades
+
+### 📈 **Impacto Medible**
+- Métricas de resultados (99% precisión, 90% reducción tiempo)
+- Casos de éxito con ROI específico
+
+### 🏢 **Soluciones por Sector**
+- 6 sectores especializados (Salud, Gobierno, Industria, etc.)
+- Características específicas por industria
+
+### 💰 **Planes de Precios**
+- 3 niveles: Esencial, Crecimiento, Enterprise
+- Precios en COP con características detalladas
+
+### 💬 **Casos de Éxito**
+- Testimonios con métricas reales
+- Resultados cuantificables
+
+### ❓ **FAQ**
+- 8 preguntas frecuentes sobre automatización
+- Respuestas específicas sobre Gems y procesos
+
+## 🤝 Contribución
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto es propiedad de Redust. Todos los derechos reservados.
+
+## 📞 Contacto
+
+- **Website:** [redust.com](https://redust.com)
+- **Email:** contacto@redust.com
+- **LinkedIn:** [Redust](https://linkedin.com/company/redust)
+
+---
+
+**Desarrollado con ❤️ por el equipo de Redust**
