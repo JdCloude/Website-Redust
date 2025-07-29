@@ -6,7 +6,7 @@ import { ButtonLink } from "../../../common/button";
 import { Input } from "../../../common/input";
 import { LabeledInput } from "../../../components/labeled-input";
 import { Select } from "../../../components/select";
-import { TrackedButtonLink } from "../../../components/tracked-button";
+import { ButtonLink } from "../../../common/button";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from "lucide-react";
 import { useState } from "react";
 
@@ -178,16 +178,15 @@ export function Contact() {
                   />
                 </div>
 
-                <TrackedButtonLink
+                <ButtonLink
                   type="submit"
                   intent="primary"
-                  name="contact_form_submit"
                   size="lg"
                   className="w-full"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Solicitar Demo Personalizada
-                </TrackedButtonLink>
+                </ButtonLink>
               </form>
             )}
           </div>

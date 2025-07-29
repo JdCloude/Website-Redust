@@ -2,7 +2,7 @@
 
 import { Heading } from "../../../common/heading";
 import { Section } from "../../../common/section-wrapper";
-import { TrackedButtonLink } from "../../../components/tracked-button";
+import { ButtonLink } from "../../../common/button";
 import { Calculator, TrendingUp, DollarSign, Clock, Users, Zap } from "lucide-react";
 import { useState } from "react";
 
@@ -170,24 +170,22 @@ export function ROICalculator() {
               </div>
 
               <div className="flex gap-4">
-                <TrackedButtonLink
+                <ButtonLink
                   onClick={handleCalculate}
                   intent="primary"
-                  name="calculate_roi_click"
                   size="lg"
                   className="flex-1"
                 >
                   <Calculator className="h-4 w-4 mr-2" />
                   Calcular ROI
-                </TrackedButtonLink>
-                <TrackedButtonLink
+                </ButtonLink>
+                <ButtonLink
                   onClick={handleReset}
                   intent="secondary"
-                  name="reset_calculator_click"
                   size="lg"
                 >
                   Reiniciar
-                </TrackedButtonLink>
+                </ButtonLink>
               </div>
             </div>
           </div>
@@ -259,15 +257,14 @@ export function ROICalculator() {
                   </ul>
                 </div>
 
-                <TrackedButtonLink
+                <ButtonLink
                   href="#contacto"
                   intent="primary"
-                  name="contact_after_roi_click"
                   size="lg"
                   className="w-full"
                 >
                   Solicitar Demo Personalizada
-                </TrackedButtonLink>
+                </ButtonLink>
               </>
             ) : (
               <div className="bg-[--surface-secondary] dark:bg-[--dark-surface-secondary] p-8 rounded-xl border border-[--border] dark:border-[--dark-border] text-center">
