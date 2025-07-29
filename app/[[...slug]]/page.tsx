@@ -16,6 +16,8 @@ import { SideFeatures, featuresSideBySideFragment } from "../_sections/features/
 import { Testimonials } from "../_sections/testimonials";
 import { TestimonialsGrid, testimonialsGridFragment } from "../_sections/testimonials-grid";
 import { PricingTable } from "../_sections/pricing-comparation";
+import { Contact } from "../_sections/contact";
+import { ROICalculator } from "../_sections/roi-calculator";
 import { pricingTableFragment } from "../_sections/pricing-comparation/fragments";
 import FeatureHero, { featureHeroFragment } from "../_sections/features/features-hero";
 import { PageView } from "../../components/page-view";
@@ -257,6 +259,12 @@ export default async function DynamicPage({
           }}
           eventsKey="redust-events"
         />
+
+        {/* ROI Calculator */}
+        <ROICalculator />
+
+        {/* Contact */}
+        <Contact />
       </div>
     </>
   );
