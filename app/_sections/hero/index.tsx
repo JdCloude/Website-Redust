@@ -46,8 +46,6 @@ export function Hero(hero: Hero & { eventsKey: GeneralEvents["ingestKey"] }) {
               <div className="flex size-6 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-400">
                 <div className="size-2 rounded-full bg-current"></div>
               </div>
-              <span className="text-sm font-medium text-green-600 dark:text-green-400">🤖</span>
-            </div>
             <p className="text-sm tracking-tight text-[--text-tertiary] dark:text-[--dark-text-tertiary]">
               El 77% de las empresas ya implementan automatización inteligente
             </p>
@@ -63,7 +61,7 @@ export function Hero(hero: Hero & { eventsKey: GeneralEvents["ingestKey"] }) {
             </h1>
             <h2 className="text-md max-w-2xl text-pretty text-center text-[--text-tertiary] dark:text-[--dark-text-tertiary] md:text-lg">
               Redust diseña agentes inteligentes a medida que eliminan cuellos de botella en procesos repetitivos, 
-              liberando a tu equipo para actividades estratégicas de alto valor.
+              Delega, Automatiza, Ejecuta.
             </h2>
           </div>
         </div>
