@@ -55,7 +55,7 @@ export function Hero(hero: Hero & { eventsKey: GeneralEvents["ingestKey"] }) {
             </h1>
             <h2 className="text-md max-w-2xl text-pretty text-center text-[--text-tertiary] dark:text-[--dark-text-tertiary] md:text-lg">
               Redust diseña agentes inteligentes a medida que eliminan cuellos de botella en procesos repetitivos, 
-              liberando a tu equipo para actividades estratégicas de alto valor.
+              Delega, Automatiza, Ejecuta.
             </h2>
           </div>
         </div>
