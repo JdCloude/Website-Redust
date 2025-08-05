@@ -7,10 +7,13 @@ import { Toolbar } from "basehub/next-toolbar"
 import { Providers } from "./providers"
 import { footerFragment, headerFragment } from "../lib/basehub/fragments"
 import { Newsletter } from "./_sections/newsletter"
-import { themeFragment } from "../context/basehub-theme-provider"
+// import { themeFragment } from "../context/basehub-theme-provider"
 import { PlaygroundSetupModal } from "../components/playground-notification"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -39,8 +42,7 @@ const geistMono = Geist_Mono({
   fallback: ["monaco", "monospace"],
 })
 
-export const dynamic = "force-static"
-export const revalidate = 30
+// Configuraciones dinámicas movidas arriba
 
 const envs: Record<string, { isValid: boolean; name: string; label: string }> = {}
 const _vercel_url_env_name = "VERCEL_URL"
@@ -68,38 +70,12 @@ const subscribeEnv = ({
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [
-    {
-      site: { footer, settings, header },
-    },
-  ] = await Promise.all([
-    basehub().query({
-      site: {
-        settings: {
-          theme: themeFragment,
-          logo: {
-            dark: {
-              url: "/redust-logo-dark.svg",
-              alt: "Redust",
-              width: 32,
-              height: 32,
-              aspectRatio: "1/1",
-            },
-            light: {
-              url: "/redust-logo.svg",
-              alt: "Redust",
-              width: 32,
-              height: 32,
-              aspectRatio: "1/1",
-            },
-          },
-          showUseTemplate: true,
-        },
-        header: headerFragment,
-        footer: footerFragment,
-      },
-    }),
-  ])
+  // Usar sistema resiliente con BaseHub
+  const { getSiteData, getPlaygroundData, fallbackData } = await import("../lib/basehub-fallback");
+  
+  const { site } = await getSiteData();
+  const { header, footer } = site;
+  const settings = fallbackData.settings;
 
   let playgroundNotification = null
 
@@ -110,15 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   })
 
   if (!isMainV0 && !allValid && process.env.NODE_ENV !== "production") {
-    const playgroundData = await basehub().query({
-      _sys: {
-        playgroundInfo: {
-          expiresAt: true,
-          editUrl: true,
-          claimUrl: true,
-        },
-      },
-    })
+    const playgroundData = await getPlaygroundData();
 
     if (playgroundData._sys.playgroundInfo) {
       playgroundNotification = <PlaygroundSetupModal playgroundInfo={playgroundData._sys.playgroundInfo} envs={envs} />
@@ -134,11 +102,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {!isMainV0 && <Toolbar />}
           {playgroundNotification}
           {/* Header */}
-          <Header logo={settings.logo} header={header} />
+          <Header header={header} />
           <main className="min-h-[calc(100svh-var(--header-height))]">{children}</main>
           <Newsletter newsletter={footer.newsletter} />
           {/* Footer */}
-          <Footer footer={footer} logo={settings.logo} />
+          <Footer footer={footer} />
         </Providers>
       </body>
     </html>

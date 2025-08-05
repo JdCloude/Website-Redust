@@ -145,15 +145,15 @@ function NavigationMenuLinkWithMenu({ _title, href, sublinks }: HeaderLiksFragme
 export function DesktopMenu({ navbar, rightCtas }: HeaderFragment) {
   return (
     <>
-      <NavigationMenuHeader className="hidden lg:flex" links={navbar.items} />
+      <NavigationMenuHeader className="hidden lg:flex" links={navbar?.items || []} />
       <div className="hidden items-center gap-2 !justify-self-end lg:flex">
-        {rightCtas.items.map((cta) => {
+        {rightCtas?.items?.map((cta) => {
           return (
             <ButtonLink key={cta._id} className="!px-3.5" href={cta.href} intent={cta.type}>
               {cta.label}
             </ButtonLink>
           );
-        })}
+        }) || null}
       </div>
     </>
   );
@@ -203,13 +203,13 @@ export function MobileMenu({ navbar, rightCtas }: HeaderFragment) {
                 )}
               </nav>
               <div className="flex items-center justify-start gap-2">
-                {rightCtas.items.map((cta) => {
+                {rightCtas?.items?.map((cta) => {
                   return (
                     <ButtonLink key={cta._id} href={cta.href} intent={cta.type} size="lg">
                       {cta.label}
                     </ButtonLink>
                   );
-                })}
+                }) || null}
               </div>
             </div>
           </div>

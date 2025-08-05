@@ -92,6 +92,32 @@ export const ButtonLink = ({
   ref,
   ...props
 }: ButtonProps<"a"> & LinkProps) => {
+  // Si href está undefined, renderizar un botón deshabilitado en lugar de un link
+  if (!props.href) {
+    return (
+      <button
+        ref={ref}
+        disabled
+        className={$button(
+          !unstyled
+            ? {
+                intent,
+                disabled: true,
+                onlyButton,
+                iconSide: icon ? iconSide : undefined,
+                className,
+                size,
+              }
+            : className,
+        )}
+      >
+        {icon && iconSide === "left" && <Icon name={icon} />}
+        {children}
+        {icon && iconSide === "right" && <Icon name={icon} />}
+      </button>
+    );
+  }
+
   return (
     <Link
       ref={ref}

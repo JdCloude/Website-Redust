@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GeneralEvents } from "../../lib/basehub/fragments";
 import { basehub, fragmentOn } from "basehub";
+import { getPageMetadata } from "../../lib/basehub-fallback";
 import { AccordionFaq } from "../_sections/accordion-faq";
 import { BigFeature, bigFeatureFragment } from "../_sections/features/big-feature";
 import { Callout, calloutFragment } from "../_sections/callout-1";
@@ -29,13 +30,9 @@ import {
 } from "../../components/form-components";
 import "../../basehub.config";
 
-export const dynamic = "force-static";
-export const revalidate = 30;
-
-export const generateStaticParams = async () => {
-  // Para el despliegue inicial, solo generamos la página principal
-  return [{ slug: [] }];
-};
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+// Removemos revalidate y generateStaticParams para hacer la página completamente dinámica
 
 export const generateMetadata = async ({
   params: _params,
@@ -43,38 +40,24 @@ export const generateMetadata = async ({
   params: Promise<{ slug?: string[] }>;
 }): Promise<Metadata | undefined> => {
   const params = await _params;
-  const data = await basehub().query({
-    site: {
-      settings: { metadata: { defaultTitle: true, titleTemplate: true, defaultDescription: true } },
-      pages: {
-        __args: {
-          filter: {
-            pathname: {
-              eq: params.slug ? `/${params.slug.join("/")}` : "/",
-            },
-          },
-        },
-        items: {
-          metadataOverrides: {
-            title: true,
-            description: true,
-          },
-        },
-      },
-    },
-  });
+  const pathname = params.slug ? `/${params.slug.join("/")}` : "/";
+  
+  try {
+    const data = await getPageMetadata(pathname);
+    const page = data.site.pages.items.at(0);
 
-  const page = data.site.pages.items.at(0);
-
-  if (!page) {
-    return notFound();
+    return {
+      title: page?.metadataOverrides.title ?? data.site.settings.metadata.defaultTitle,
+      description:
+        page?.metadataOverrides.description ?? data.site.settings.metadata.defaultDescription,
+    };
+  } catch (error) {
+    // Usar metadata por defecto si falla la consulta
+    return {
+      title: "Redust - Agentes Inteligentes",
+      description: "Transformamos tu organización con agentes inteligentes personalizados",
+    };
   }
-
-  return {
-    title: page.metadataOverrides.title ?? data.site.settings.metadata.defaultTitle,
-    description:
-      page.metadataOverrides.description ?? data.site.settings.metadata.defaultDescription,
-  };
 };
 
 function SectionsUnion({
@@ -176,7 +159,7 @@ export default async function DynamicPage({
             _title: "Hero",
             title: "Transforma tu Organización con Agentes Inteligentes",
             subtitle: "Redust diseña agentes inteligentes a medida que eliminan cuellos de botella en procesos repetitivos, liberando a tu equipo para actividades estratégicas de alto valor.",
-            socialProof: "El 77% de las empresas ya implementan automatización inteligente 🤖",
+            socialProof: "",
             statistics: [
               { label: "Reducción en tareas repetitivas", value: "95%" },
               { label: "Operación continua sin descanso", value: "24/7" }

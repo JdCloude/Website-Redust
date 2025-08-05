@@ -19,7 +19,11 @@ export const newsletterFragment = fragmentOn("Newsletter", {
 export type NewsletterFragment = fragmentOn.infer<typeof newsletterFragment>;
 
 export function Newsletter({ newsletter }: { newsletter: NewsletterFragment }) {
-  const emailInput = newsletter.submissions.schema.find((field) => field.type === "email");
+  const emailInput = newsletter?.submissions?.schema?.find((field) => field.type === "email") || {
+    name: "email",
+    placeholder: "Enter your email",
+    required: true
+  };
 
   return (
     <Section
