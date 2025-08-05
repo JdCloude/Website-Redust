@@ -64,13 +64,13 @@ export function Contact() {
     {
       icon: Mail,
       title: "Email",
-      value: "hola@redust.co",
+      value: "cj.enterprisetech@gmail.com",
       description: "Respuesta en 24 horas"
     },
     {
       icon: Phone,
       title: "Teléfono",
-      value: "+57 300 123 4567",
+      value: "+57 323 871 3138",
       description: "Lun-Vie 8AM-6PM"
     },
     {

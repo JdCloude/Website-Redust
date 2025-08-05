@@ -42,15 +42,7 @@ export function Hero(hero: Hero & { eventsKey: GeneralEvents["ingestKey"] }) {
       <div className="relative z-10 flex flex-col divide-y divide-[--border] pt-[35px] dark:divide-[--dark-border]">
         <div className="flex flex-col items-center justify-end">
           <div className="flex items-center gap-2 !border !border-b-0 border-[--border] px-4 py-2 dark:border-[--dark-border]">
-            <div className="flex items-center gap-2">
-              <div className="flex size-6 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-400">
-                <div className="size-2 rounded-full bg-current"></div>
-              </div>
-              <span className="text-sm font-medium text-green-600 dark:text-green-400">🤖</span>
-            </div>
-            <p className="text-sm tracking-tight text-[--text-tertiary] dark:text-[--dark-text-tertiary]">
-              El 77% de las empresas ya implementan automatización inteligente
-            </p>
+
           </div>
         </div>
         <div>
