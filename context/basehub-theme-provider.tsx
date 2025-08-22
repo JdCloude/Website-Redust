@@ -1,4 +1,3 @@
-import { fragmentOn } from "basehub";
 import colors from "tailwindcss/colors";
 import { oklch, rgb } from "culori";
 
@@ -13,8 +12,7 @@ function anyColorToRgb(color: string) {
   };
 }
 
-export const themeFragment = fragmentOn("Theme", { accent: true, grayScale: true });
-export type BaseHubTheme = fragmentOn.infer<typeof themeFragment>;
+export type BaseHubTheme = { accent: keyof typeof colors; grayScale: keyof typeof colors };
 
 const CONTRAST_WARNING_COLORS: (keyof typeof colors)[] = [
   "amber",

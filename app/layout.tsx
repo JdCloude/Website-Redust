@@ -1,14 +1,11 @@
 import type React from "react"
-import "../basehub.config"
+// removed basehub config
 import "../styles/globals.css"
 import { Geist, Geist_Mono } from "next/font/google"
-import { basehub } from "basehub"
-import { Toolbar } from "basehub/next-toolbar"
 import { Providers } from "./providers"
-import { footerFragment, headerFragment } from "../lib/basehub/fragments"
 import { Newsletter } from "./_sections/newsletter"
 // import { themeFragment } from "../context/basehub-theme-provider"
-import { PlaygroundSetupModal } from "../components/playground-notification"
+// removed BaseHub playground notification
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
@@ -42,11 +39,11 @@ const geistMono = Geist_Mono({
   fallback: ["monaco", "monospace"],
 })
 
-// Configuraciones dinámicas movidas arriba
+// Configuraciones dinámicas
 
 const envs: Record<string, { isValid: boolean; name: string; label: string }> = {}
 const _vercel_url_env_name = "VERCEL_URL"
-const isMainV0 = process.env[_vercel_url_env_name]?.startsWith("preview-marketing-website-kzmjf1op81y5jmaxfghl")
+const isMainV0 = false
 
 let allValid = true
 const subscribeEnv = ({
@@ -70,37 +67,16 @@ const subscribeEnv = ({
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Usar sistema resiliente con BaseHub
-  const { getSiteData, getPlaygroundData, fallbackData } = await import("../lib/basehub-fallback");
-  
-  const { site } = await getSiteData();
-  const { header, footer } = site;
-  const settings = fallbackData.settings;
-
-  let playgroundNotification = null
-
-  subscribeEnv({
-    name: "BASEHUB_TOKEN",
-    label: "BaseHub Read Token",
-    value: process.env.BASEHUB_TOKEN,
-  })
-
-  if (!isMainV0 && !allValid && process.env.NODE_ENV !== "production") {
-    const playgroundData = await getPlaygroundData();
-
-    if (playgroundData._sys.playgroundInfo) {
-      playgroundNotification = <PlaygroundSetupModal playgroundInfo={playgroundData._sys.playgroundInfo} envs={envs} />
-    }
-  }
+  // Datos locales (sin BaseHub)
+  const header = { navbar: { items: [] }, rightCtas: { items: [] } } as any
+  const footer = { newsletter: { title: "", description: "", submissions: { schema: [] } } } as any
 
   return (
     <html suppressHydrationWarning lang="en">
       <body
         className={`min-h-svh max-w-[100vw] bg-[--surface-primary] text-[--text-primary] dark:bg-[--dark-surface-primary] dark:text-[--dark-text-primary] ${geistMono.variable} ${geist.variable} font-sans`}
       >
-        <Providers theme={settings.theme}>
-          {!isMainV0 && <Toolbar />}
-          {playgroundNotification}
+        <Providers>
           {/* Header */}
           <Header header={header} />
           <main className="min-h-[calc(100svh-var(--header-height))]">{children}</main>

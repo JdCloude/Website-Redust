@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GeneralEvents } from "../../lib/basehub/fragments";
-import { basehub, fragmentOn } from "basehub";
+import { fragmentOn } from "basehub";
 import { getPageMetadata } from "../../lib/basehub-fallback";
 import { AccordionFaq } from "../_sections/accordion-faq";
 import { BigFeature, bigFeatureFragment } from "../_sections/features/big-feature";
