@@ -5,6 +5,7 @@ import { Section } from "../../../common/section-wrapper";
 import { ButtonLink } from "../../../common/button";
 import { Calculator, TrendingUp, DollarSign, Clock, Users, Zap } from "lucide-react";
 import { useState } from "react";
+import BounceCards from "../../../components/bounce-cards";
 
 export function ROICalculator() {
   const [formData, setFormData] = useState({
@@ -275,6 +276,17 @@ export function ROICalculator() {
                 <p className="text-sm text-[--text-secondary] dark:text-[--dark-text-secondary]">
                   Completa el formulario y descubre cuánto puedes ahorrar con la automatización inteligente de Redust.
                 </p>
+                <div className="mt-8 flex justify-center">
+                  <BounceCards
+                    images={["/bcards/card-1.png", "/bcards/card-2.png", "/bcards/card-3.png"]}
+                    containerWidth={520}
+                    containerHeight={260}
+                    animationDelay={0.8}
+                    animationStagger={0.08}
+                    easeType="elastic.out(1, 0.6)"
+                    enableHover={false}
+                  />
+                </div>
               </div>
             )}
           </div>
