@@ -68,10 +68,10 @@ export default function NavLiquid() {
       ease: "power3.out",
     });
     if (overlay) {
-      tl.to(overlay, { opacity: 0.12, backdropFilter: "blur(3px)", duration: 0.28, ease: "power3.out", onStart: () => gsap.set(overlay, { pointerEvents: "auto" }) }, 0);
+      tl.to(overlay, { opacity: 0.2, backdropFilter: "blur(6px)", duration: 0.28, ease: "power3.out", onStart: () => gsap.set(overlay, { pointerEvents: "auto" }) }, 0);
     }
     if (panel) {
-      tl.to(panel, { backdropFilter: "blur(18px) saturate(1.6)", duration: 0.28, ease: "power3.out" }, 0);
+      tl.to(panel, { backdropFilter: "blur(22px) saturate(1.7)", duration: 0.28, ease: "power3.out" }, 0);
     }
     if (items.length) {
       tl.to(
@@ -138,7 +138,7 @@ export default function NavLiquid() {
 
   return (
     <div ref={rootRef} className="relative w-full z-[130]">
-      <div ref={overlayRef} id="nav-overlay" aria-hidden className="pointer-events-none fixed inset-0 z-[129] bg-black/10 backdrop-blur-[0px] opacity-0"></div>
+      <div ref={overlayRef} id="nav-overlay" aria-hidden className="pointer-events-none fixed inset-0 z-[129] bg-black/20 backdrop-blur-[0px] opacity-0"></div>
       {/* Top bar */}
       <div className="relative z-[131] h-14">
         <div className="mx-auto w-full max-w-[1200px] px-2 sm:px-3 h-full flex items-center justify-between">
@@ -167,7 +167,7 @@ export default function NavLiquid() {
         aria-hidden={!expanded}
       >
         <div className="mx-auto w-full max-w-[1200px] px-2 sm:px-3">
-          <div ref={contentRef} className="rounded-2xl border border-[--border] bg-white/60 shadow-md backdrop-blur-md dark:border-[--dark-border] dark:bg-white/10">
+          <div ref={contentRef} className="rounded-2xl border border-[--border] bg-white/80 dark:bg-black/55 shadow-md backdrop-blur-xl backdrop-saturate-150 dark:border-[--dark-border]">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-3">
             {sections.map((section) => (
               <div
