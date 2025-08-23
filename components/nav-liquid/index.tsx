@@ -44,6 +44,7 @@ export default function NavLiquid() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const pathname = usePathname();
 
@@ -57,12 +58,21 @@ export default function NavLiquid() {
     if (items.length) gsap.set(items, { y: 30, opacity: 0 });
 
     const tl = gsap.timeline({ paused: true });
+    const panel = contentRef.current?.parentElement as HTMLElement | undefined;
+    const overlay = overlayRef.current as HTMLElement | null;
+    if (overlay) gsap.set(overlay, { opacity: 0, backdropFilter: "blur(0px)", pointerEvents: "none" });
     tl.to(dropdown, {
       height: () => contentRef.current?.scrollHeight || 0,
       opacity: 1,
       duration: 0.35,
       ease: "power3.out",
     });
+    if (overlay) {
+      tl.to(overlay, { opacity: 0.12, backdropFilter: "blur(3px)", duration: 0.28, ease: "power3.out", onStart: () => gsap.set(overlay, { pointerEvents: "auto" }) }, 0);
+    }
+    if (panel) {
+      tl.to(panel, { backdropFilter: "blur(18px) saturate(1.6)", duration: 0.28, ease: "power3.out" }, 0);
+    }
     if (items.length) {
       tl.to(
         items,
@@ -97,7 +107,7 @@ export default function NavLiquid() {
     const onClick = (e: MouseEvent) => {
       const target = e.target as Node;
       const root = rootRef.current;
-      if (expanded && root && !root.contains(target)) {
+      if (expanded && (target === overlayRef.current || (root && !root.contains(target)))) {
         // allow clicks inside topbar; if outside dropdown and not on button, close
         setExpanded(false);
       }
@@ -128,6 +138,7 @@ export default function NavLiquid() {
 
   return (
     <div ref={rootRef} className="relative w-full z-[130]">
+      <div ref={overlayRef} id="nav-overlay" aria-hidden className="pointer-events-none fixed inset-0 z-[129] bg-black/10 backdrop-blur-[0px] opacity-0"></div>
       {/* Top bar */}
       <div className="relative z-[131] h-14">
         <div className="mx-auto w-full max-w-[1200px] px-2 sm:px-3 h-full flex items-center justify-between">
