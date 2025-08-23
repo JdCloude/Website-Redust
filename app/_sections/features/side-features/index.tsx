@@ -7,6 +7,8 @@ import { headingFragment } from "../../../../lib/basehub/fragments";
 import { TrackedButtonLink } from "../../../../components/tracked-button";
 import { GeneralEvents } from "../../../../lib/basehub/fragments";
 import { TrendingUp, Clock, DollarSign, Building2, Heart, Factory } from "lucide-react";
+import Image from "next/image";
+import CardSwap, { Card } from "../../../../components/card-swap";
 
 export const featuresSideBySideFragment = fragmentOn("FeaturesSideBySideComponent", {
   featuresSideBySideList: {
@@ -127,32 +129,29 @@ export function SideFeatures({
         </div>
       </div>
       <div className="w-full flex-1 shrink-0 lg:w-1/2 lg:flex-1">
-        <div className="no-scrollbar flex gap-10 overflow-auto px-6 lg:flex-col lg:px-0">
-          {impactMetrics.map(({ _title, icon, subtitle, metric, description }) => {
-            const IconComponent = icon;
-            return (
-              <article
-                key={_title}
-                className="flex w-[280px] shrink-0 flex-col gap-4 rounded-lg border border-[--border] bg-[--surface-secondary] p-6 dark:border-[--dark-border] dark:bg-[--dark-surface-secondary] lg:w-full lg:flex-row lg:p-5"
-              >
-                <figure className="flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-100 p-3 dark:bg-blue-900">
-                  <IconComponent className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                </figure>
-                <div className="flex flex-col items-start gap-2">
+        <div className="relative h-[600px] px-6 lg:px-0">
+          <CardSwap cardDistance={60} verticalDistance={70} delay={5000} pauseOnHover={false}>
+            {impactMetrics.map(({ _title, subtitle, metric, description }, idx) => (
+              <Card key={_title} className="overflow-hidden relative">
+                <Image
+                  src={idx === 0 ? "/cards/impact-errors.png" : idx === 1 ? "/cards/impact-cycles.png" : "/cards/impact-roi.png"}
+                  alt={_title}
+                  fill
+                  className="object-cover opacity-90"
+                  priority={idx === 0}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                <div className="absolute left-4 right-4 bottom-4 text-white">
                   <div className="flex items-baseline gap-2">
-                    <h5 className="text-lg font-medium">{_title}</h5>
-                    <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">{metric}</span>
+                    <h3 className="text-lg font-semibold">{_title}</h3>
+                    <span className="text-2xl font-bold text-blue-400">{metric}</span>
                   </div>
-                  <p className="text-sm text-[--text-tertiary] dark:text-[--dark-text-tertiary]">
-                    {subtitle}
-                  </p>
-                  <p className="text-xs text-[--text-tertiary] dark:text-[--dark-text-tertiary] font-medium">
-                    {description}
-                  </p>
+                  <p className="mt-1 text-sm opacity-90">{subtitle}</p>
+                  <p className="mt-1 text-xs opacity-70 font-medium">{description}</p>
                 </div>
-              </article>
-            );
-          })}
+              </Card>
+            ))}
+          </CardSwap>
         </div>
       </div>
     </Section>

@@ -7,12 +7,12 @@ import { Star, TrendingUp, Clock, DollarSign } from "lucide-react"
 export const Testimonials = () => {
   const clientTestimonials = [
     {
-      name: "María González",
+      name: "Satya Nadella",
       role: "CEO",
-      company: "MediTech Solutions",
+      company: "Microsoft (sample)",
       content:
         "Los agentes de Redust automatizaron completamente nuestro proceso de facturación. Pasamos de 8 horas diarias de trabajo manual a solo 30 minutos de supervisión. El ROI fue de 400% en el primer año.",
-      avatar: "/placeholder.svg?height=40&width=40&text=MG",
+      avatar: "/placeholder-user.jpg",
       rating: 5,
       metrics: {
         timeSaved: "95%",
@@ -21,12 +21,12 @@ export const Testimonials = () => {
       }
     },
     {
-      name: "Carlos Mendoza",
-      role: "Director de Operaciones",
-      company: "LogiFast Colombia",
+      name: "Tim Cook",
+      role: "CEO",
+      company: "Apple (sample)",
       content:
         "Nuestros agentes inteligentes optimizan rutas en tiempo real y gestionan 500+ envíos diarios automáticamente. Redujimos costos operativos en 35% y mejoramos la satisfacción del cliente al 98%.",
-      avatar: "/placeholder.svg?height=40&width=40&text=CM",
+      avatar: "/placeholder-user.jpg",
       rating: 5,
       metrics: {
         timeSaved: "90%",
@@ -35,12 +35,12 @@ export const Testimonials = () => {
       }
     },
     {
-      name: "Ana Rodríguez",
-      role: "Gerente General",
-      company: "EduTech Pro",
+      name: "Ginni Rometty",
+      role: "Former CEO",
+      company: "IBM (sample)",
       content:
         "Los Gems de Redust transformaron nuestra gestión estudiantil. Automatizaron matrículas, calificaciones y comunicación con padres. Nuestros docentes recuperaron 15 horas semanales para enfocarse en la enseñanza.",
-      avatar: "/placeholder.svg?height=40&width=40&text=AR",
+      avatar: "/placeholder-user.jpg",
       rating: 5,
       metrics: {
         timeSaved: "85%",
