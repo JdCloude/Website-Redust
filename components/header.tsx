@@ -11,7 +11,7 @@ export const Header = ({
     <header className="sticky left-0 top-0 z-[110] flex w-full flex-col">
       <div className="flex h-[--header-height] items-center bg-transparent">
         <div className="container mx-auto px-4 sm:px-6">
-          <GlassSurface width="100%" height={64} borderRadius={28} backgroundOpacity={0.06} saturation={1.4}>
+          <GlassSurface width="100%" height={64} borderRadius={28} backgroundOpacity={0.08} saturation={1.5} className="overflow-visible">
             <NavLiquid />
           </GlassSurface>
         </div>

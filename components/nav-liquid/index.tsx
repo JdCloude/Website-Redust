@@ -52,7 +52,7 @@ export default function NavLiquid() {
     const items = contentRef.current?.querySelectorAll("[data-nav-item]") ?? [];
     if (!dropdown) return;
 
-    gsap.set(dropdown, { height: 0, opacity: 0, overflow: "hidden" });
+    gsap.set(dropdown, { height: 0, opacity: 0, overflow: "visible", zIndex: 120 });
     if (items.length) gsap.set(items, { y: 30, opacity: 0 });
 
     const tl = gsap.timeline({ paused: true });
